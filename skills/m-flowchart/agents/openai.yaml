@@ -1,0 +1,4 @@
+interface:
+  display_name: "生成流程图"
+  short_description: "根据项目源码绘制业务流程图，支持 Mermaid 和 ASCII 输出"
+  default_prompt: "使用 $m-flowchart 为下面指定的业务或功能生成流程图。"

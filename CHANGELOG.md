@@ -1,5 +1,11 @@
 # 更新日志
 
+## v0.2.0
+
+- 新增 `m-flowchart`，可梳理业务、功能或接口流程，并输出 Mermaid 或 ASCII 流程图。
+- 同步 `m-commit-message` 的技能说明。
+- 更新 README，说明如何让 AI Agent 安装、通过 `npx skills` 安装或手动安装技能。
+
 ## v0.1.0
 
 - 首次发布 `m-commit-message` 和 `m-enhanced-prompt`，并为 `m-commit-message` 提供提交信息示例。
