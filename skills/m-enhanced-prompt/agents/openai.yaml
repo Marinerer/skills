@@ -1,0 +1,4 @@
+interface:
+  display_name: "优化提示词"
+  short_description: "结合现有上下文，把提示词或任务草稿改写成清晰可执行的指令"
+  default_prompt: "使用 $m-enhanced-prompt 改写下面的提示词，保留原意，并把目标、约束和交付要求写清楚。"
