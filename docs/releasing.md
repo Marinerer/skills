@@ -15,7 +15,7 @@
 
 1. 在[更新日志](../CHANGELOG.md)中添加对应版本，记录受影响的技能、用户可见变化和迁移步骤。将改动合入 `main`。
 2. 在 [GitHub CI](https://github.com/Marinerer/skills/actions/workflows/validate.yml) 中确认待发布的 `main` 提交已通过所有检查，并复制完整提交哈希。
-3. 将更新日志中该版本的条目复制到临时发布说明文件。替换下方的版本号、提交哈希和文件路径，推送附注标签并创建 Release。
+3. 将更新日志中该版本的条目复制到临时发布说明文件。替换下方的版本号、提交哈希和文件路径，然后推送附注标签。GitHub CI 会验证该标签指向的提交，检查通过后使用标签附注创建 Release。
 
    ```bash
    version=v0.1.0
@@ -24,11 +24,10 @@
    git fetch origin main &&
      git merge-base --is-ancestor "$release_commit" origin/main &&
      git tag -a "$version" "$release_commit" -F "$release_notes" &&
-     git push origin "refs/tags/$version" &&
-     gh release create "$version" --verify-tag --notes-from-tag
+     git push origin "refs/tags/$version"
    ```
 
-4. 在临时目录中从 GitHub 安装该版本，确认每个技能的 `SKILL.md` 和配套文件均可用。对于 `m-commit-message`，再运行 `collect_diff.py --help` 检查脚本入口。
+4. 确认 GitHub Release 已发布，再在临时目录中安装该版本，检查每个技能的 `SKILL.md` 和配套文件是否可用。对于 `m-commit-message`，再运行 `collect_diff.py --help` 检查脚本入口。
 
    ```bash
    install_dir="$(mktemp -d)"
@@ -36,7 +35,7 @@
    python3 "$install_dir/m-commit-message/scripts/collect_diff.py" --help
    ```
 
-如果标签已推送而 Release 创建失败，先确认远端标签指向目标提交，再重试 `gh release create`。
+如果标签已推送而 Release 创建失败，先确认远端标签指向目标提交，再到 GitHub Actions 重跑该标签对应的失败任务。
 
 ## 更新与回滚
 
